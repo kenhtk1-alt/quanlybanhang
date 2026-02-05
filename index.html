@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thống kê in ấn</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Bảng điều khiển</p>
+      <h1>Ứng dụng thống kê in ấn</h1>
+      <p class="subtitle">Theo dõi số lượng bản in, chi phí và tỷ lệ in màu theo thời gian.</p>
+    </div>
+    <div class="header-meta">
+      <span class="chip">Cập nhật realtime</span>
+      <span id="today" class="chip outline"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Thêm bản ghi in ấn</h2>
+      <form id="print-form" class="print-form">
+        <label>
+          Ngày in
+          <input type="date" id="date" required />
+        </label>
+        <label>
+          Tài liệu
+          <input type="text" id="document" placeholder="Hợp đồng / Báo cáo" required />
+        </label>
+        <label>
+          Số trang
+          <input type="number" id="pages" min="1" value="1" required />
+        </label>
+        <label>
+          Số bản sao
+          <input type="number" id="copies" min="1" value="1" required />
+        </label>
+        <label>
+          Loại in
+          <select id="mode" required>
+            <option value="color">In màu</option>
+            <option value="bw">In trắng đen</option>
+          </select>
+        </label>
+        <label>
+          Chi phí (VND)
+          <input type="number" id="cost" min="0" value="0" required />
+        </label>
+        <button type="submit" class="primary">Thêm bản ghi</button>
+      </form>
+    </section>
+
+    <section class="panel stats">
+      <h2>Tổng quan</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Tổng số bản ghi</p>
+          <h3 id="total-jobs">0</h3>
+        </div>
+        <div class="stat-card">
+          <p>Tổng số trang</p>
+          <h3 id="total-pages">0</h3>
+        </div>
+        <div class="stat-card">
+          <p>Tổng chi phí</p>
+          <h3 id="total-cost">0 ₫</h3>
+        </div>
+        <div class="stat-card">
+          <p>Tỷ lệ in màu</p>
+          <h3 id="color-share">0%</h3>
+        </div>
+      </div>
+      <div class="stat-note">
+        <p id="highlight">Chưa có dữ liệu.</p>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <h2>Danh sách bản ghi</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Tài liệu</th>
+              <th>Số trang</th>
+              <th>Bản sao</th>
+              <th>Loại in</th>
+              <th>Chi phí</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
